@@ -4,14 +4,106 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>lp-practice</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <!-- NEWSの部分のテキストはこちらを使ってください -->
-    <!-- Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
-    dolore magna
-    aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
-    consequat. Duis
-    aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur
-    sint -->
+    <!-- ================= LOADING ================= -->
+    <div id="loading">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- ================= HEADER ================= -->
+    <header>
+      <div class="inner header-inner">
+        <div class="logo">
+          <i class="fas fa-archway fa-3x"></i>
+        </div>
+        <nav class="header-nav">
+          <a href="#" class="btn-contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= KEY VISUAL SLIDER ================= -->
+      <section class="keyvisual slider">
+        <div class="slide active">
+          <div class="inner keyvisual-inner">
+            <h1 class="main-title">WEB PRODUCTION COMPANY</h1>
+            <p class="sub-title">DIRECTION, CONTENT MARKETING</p>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="images/keyvisual/slide1.jpg" alt="slide1">
+        </div>
+        <div class="slide">
+          <img src="images/keyvisual/slide2.jpg" alt="slide2">
+        </div>
+      </section>
+
+      <!-- ================= NEWS ================= -->
+      <section class="news fadein">
+        <div class="inner news-inner">
+          <div class="news-image">
+            <img src="images/news/news.png" alt="news" />
+          </div>
+          <div class="news-text">
+            <h2 class="section-title">NEWS</h2>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit...
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SKILLS ================= -->
+      <section class="skills fadein">
+        <div class="inner skills-inner">
+          <h2 class="section-title">WE ARE SKILLS</h2>
+          <div class="skills-list">
+            <a href="#" class="skill-item"><img src="images/icons/photo.png" alt="skill1" /></a>
+            <a href="#" class="skill-item"><img src="images/icons/flower.png" alt="skill2" /></a>
+            <a href="#" class="skill-item"><img src="images/icons/data.png" alt="skill3" /></a>
+            <a href="#" class="skill-item"><img src="images/icons/location.png" alt="skill4" /></a>
+            <a href="#" class="skill-item"><img src="images/icons/calender.png" alt="skill5" /></a>
+            <a href="#" class="skill-item"><img src="images/icons/security.png" alt="skill6" /></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PLAN ================= -->
+      <section class="plan fadein">
+        <div class="inner plan-inner">
+          <h2 class="section-title">SELECT PLAN</h2>
+          <!-- table 省略 -->
+        </div>
+      </section>
+
+      <!-- ================= SNS ================= -->
+      <nav class="sns fadein">
+        <div class="inner sns-inner">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fas fa-comment-dots"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fas fa-envelope"></i></a>
+        </div>
+      </nav>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+      <div class="inner footer-inner">
+        <small>Copyright (C)</small>
+      </div>
+    </footer>
+
+    <!-- ================= BACKGROUND WAVE ================= -->
+    <div class="wave"></div>
+
+    <script src="js/script.js"></script>
   </body>
 </html>

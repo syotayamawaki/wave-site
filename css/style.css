@@ -1,1 +1,505 @@
 @charset "utf-8";
+
+/* ================== RESET ================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans", Meiryo, sans-serif;
+  color: #333;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ================== COMMON ================== */
+.inner {
+  width: 1100px;
+  max-width: 95%;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+/* ================== HEADER ================== */
+header {
+  background: #fff;
+  color: #777;
+  padding: 15px 0;
+}
+
+.header-inner {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-nav .btn-contact {
+  background: #6ba7eb;
+  color: #fff;
+  padding: 10px 25px;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.header-nav .btn-contact:hover {
+  background: #f39c12;
+  color: #fff;
+}
+
+/* ================== KEY VISUAL ================== */
+.keyvisual {
+  background: url("../images/keyvisual/keyvisual.jpg") no-repeat center center / cover;
+  color: #fff;
+  text-align: center;
+  padding: 400px 0px;
+}
+
+.keyvisual .main-title {
+  font-size: 65px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #6ba7eb;
+}
+
+.keyvisual .sub-title {
+  font-size: 40px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ================== NEWS ================== */
+.news {
+  background: #e3f2fd;
+  padding: 50px 0;
+}
+
+.news-inner {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.news-image {
+  flex: 1;
+}
+
+.news-text {
+  flex: 2;
+}
+
+.news-text p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ================== SKILLS ================== */
+.skills {
+  background: #fff;
+  padding-top: 50px;    /* 上部余白50px（課題指定） */
+  padding-bottom: 50px;
+  text-align: center;
+}
+
+.skills .section-title {
+  font-size: 40px;
+  letter-spacing: 10px;
+  margin-bottom: 35px;
+}
+
+/* 親幅1100pxに対して3列×300pxが収まるように左右 margin 50px（= gap 100px）で調整 */
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;           /* 折り返し許可（画像を増やしても崩れにくい） */
+  justify-content: center;   /* 中央揃え */
+  margin: 0 -50px;           /* 子要素の左右 margin を相殺する（打ち消し） */
+}
+
+/* 各画像の兄弟要素（同じ構造） */
+.skill-item {
+  display: block;
+  width: 300px;              /* 指定どおり横幅300px */
+  height: 300px;             /* 指定どおり高さ300px */
+  margin: 0 50px 100px;      /* 左右50px（→要素間100px）、下に余白100pxで縦間隔確保 */
+  overflow: hidden;
+  text-decoration: none;
+}
+
+/* 画像は object-fit:cover で切り取り統一 */
+.skill-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;         /* 不揃い画像を一括で揃える */
+  display: block;
+  opacity: 0.7;              /* デフォルト透明度0.7（課題指定） */
+  transition: opacity 0.3s ease; /* ホバー時は0.3sで1.0に */
+}
+
+/* ホバーで透明度を1.0に */
+.skill-item:hover img {
+  opacity: 1;
+}
+
+/* nth-child を使った例：行の先頭要素の微調整（必要なら利用） */
+/* 3列レイアウトで、3n+1 が行頭（1,4,7...）なので左マージンを0にする例 */
+.skills-list .skill-item:nth-child(3n+1) {
+  margin-left: 0;
+}
+
+/* 右端を揃える例：3n が行の最後（3,6,9...）なので右マージンを0にする例 */
+.skills-list .skill-item:nth-child(3n) {
+  margin-right: 0;
+}
+
+/* --- WORK（PC版）: inner幅に対して 4:6 の比率 --- */
+.work-inner {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.work-inner .work-img {
+  flex: 4; /* 画像側 4 */
+  min-height: 300px;
+}
+
+.work-inner .work-text {
+  flex: 6; /* 文章側 6 */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 10px;
+}
+
+/* レスポンシブのために折り返し（タブ/スマホでは縦並びにする） */
+@media (max-width: 1199px) {
+  .skills-list { gap: 80px; margin: 0 -40px; }
+  .skill-item { margin: 0 40px 80px; width: calc((97% - 40px*2) / 3); /* 調整例 */ }
+}
+
+@media (max-width: 767px) {
+  .skills-list { flex-direction: column; margin: 0; gap: 40px; }
+  .skill-item { width: 100%; height: 300px; margin: 0 0 40px; }
+  .work-inner { flex-direction: column; }
+}
+
+/* ================== PLAN ================== */
+.plan {
+  background: #d0dfea;
+  padding: 50px 0;
+}
+
+.plan-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  background: #f9f9f9;
+}
+
+.plan-table th,
+.plan-table td {
+  border: 2px solid #fff;
+  padding: 10px;
+  font-size: 16px;
+}
+
+.plan-table th {
+  font-weight: bold;
+}
+
+.plan-table thead th {
+  background: #6ba7eb;
+}
+
+.plan-table tbody tr:nth-child(even) {
+  background: #e0efff;
+}
+
+/* ================== SNS ================== */
+.sns {
+  padding: 40px 0;
+  background: #e3f2fd;
+  padding: 200px 0;
+}
+
+.sns-inner {
+  display: flex;
+  justify-content: center;
+  padding: 25px 0;
+}
+
+.sns-inner a {
+  font-size: 40px;
+  color: #8c8c8c;
+  overflow:hidden;
+  margin: 0 40px;
+  transition: 0.3s;
+}
+
+.sns-inner a:hover {
+  color: #f39c12;
+}
+
+/* ================== FOOTER ================== */
+footer {
+  background: #cfd8dc;
+  text-align: right;
+  padding: 25px 0;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+/* ================== RESPONSIVE ================== */
+
+/* -------- タブレット版 (max-width:1199px) -------- */
+@media (max-width: 1199px) {
+  /* keyvisual 上下余白 */
+  .keyvisual {
+    padding: 250px 0;
+  }
+
+  /* NEWS: 横並び解除 → 縦並び */
+  .news-inner {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .news-image, .news-text {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  /* SKILLS: 縦並び + 3,7,11番目に余白 */
+  .skills-list {
+    flex-direction: column;
+    align-items: center;
+  }
+  .skill-item {
+    margin: 0 0 40px;
+  }
+  .skills-list .skill-item:nth-child(3n+1) {
+    margin-left: 0; /* 打ち消し不要なのでリセット */
+  }
+  .skills-list .skill-item:nth-child(3),
+  .skills-list .skill-item:nth-child(7),
+  .skills-list .skill-item:nth-child(11) {
+    margin-bottom: 80px; /* 余白を追加 */
+  }
+}
+
+/* -------- スマホ版 (max-width:767px) -------- */
+@media (max-width: 767px) {
+  header {
+    width: 100%;
+    background: #fff;
+    overflow-x: hidden; /* はみ出し防止 */
+  }
+  .header-inner {
+    width: 100%;
+    padding: 0 15px;
+    box-sizing: border-box;
+  }
+  .header-nav .btn-contact {
+    display: none; /* ボタンを消す */
+  }
+  /* header: contactボタンをハンバーガーメニューに */
+  .header-nav .btn-contact {
+    display: none;
+  }
+  .header-nav::after {
+    content: "☰";
+    font-size: 30px;
+    cursor: pointer;
+    color: #6ba7eb;
+  }
+
+  /* keyvisual */
+  .keyvisual {
+    padding: 200px 15px;
+  }
+  .keyvisual .main-title {
+    font-size: 150%;
+    white-space: nowrap;
+  }
+  .keyvisual .sub-title {
+    font-size: 100%;
+  }
+
+  /* NEWS */
+  .news-inner {
+    padding: 0 100px;
+  }
+  .news-image, .news-text {
+    text-align: center;
+    width: 100%;
+  }
+.news-text p{
+  line-height: 1.2;         /* 行間を詰める */
+}
+  /* SKILLS: 縦並び + 3,7,11番目に余白 */
+  .skills-list {
+    padding: 0 15px;
+    flex-direction: column;
+    align-items: center;
+  }
+  .skills-inner .section-title {
+    white-space: nowrap;
+    font-size: 100%;
+  }
+  .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0; /* 基本は余白ゼロ */
+  }
+  .skills-list .skill-item {
+    width: calc(33.333% - 10px); /* 横3つで並ぶよう調整 */
+    max-width: 100px; /* 画像の最大幅を制御 */
+    height: auto;
+    margin-bottom: 0;
+  }
+  /* 3と4の間に余白を入れる */
+  .skills-list .skill-item:nth-child(3) {
+    margin-bottom: 40px;
+  }
+  .skills-list .skill-item:nth-child(3),
+  .skills-list .skill-item:nth-child(7),
+  .skills-list .skill-item:nth-child(11) {
+    margin-bottom: 80px;
+  }
+
+  /* PLAN: フォントサイズ調整 */
+  .plan-inner {
+    padding: 0 15px;
+    box-sizing: border-box;
+  }
+  .plan-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed; /* はみ出し防止 */
+  }
+  .plan-table th {
+    font-size: 14px;
+    line-height: 22px;
+    word-wrap: break-word;
+  }
+  .plan-table td {
+    font-size: 12px;
+    word-wrap: break-word;
+  }
+
+  /* SNS */
+  .sns {
+    padding: 50px 0;
+  }
+  .sns-inner {
+    flex-direction: column;
+    gap: 50px;
+    align-items: center;
+  }
+  .sns-inner a {
+    margin: 0 15px;
+  }
+}
+
+/*footer*/
+footer {
+    background: #f1f1f1;
+    text-align: right;
+    padding: 20px;
+    overflow-x: hidden; /* はみ出し防止 */
+  }
+  .footer-inner {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+
+/* LOADING */
+#loading {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 6px solid #ccc;
+  border-top: 6px solid #6ba7eb;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* SLIDER */
+.slider {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s;
+}
+.slide.active { opacity: 1; }
+.slide img { width: 100%; height: 100%; object-fit: cover; }
+
+/* SCROLL FADEIN */
+.fadein {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1s;
+}
+.fadein.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* SKILLS hover effect */
+.skill-item img {
+  transition: transform 0.6s, opacity 0.3s;
+  transform-origin: center;
+}
+.skill-item:hover img {
+  opacity: 1;
+  transform: rotateX(15deg) rotateY(15deg) scale(1.05);
+}
+
+/* BACKGROUND WAVE */
+.wave {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 200px;
+  background: url("../images/wave.svg") repeat-x;
+  animation: waveMove 10s linear infinite;
+  z-index: -1;
+}
+@keyframes waveMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
